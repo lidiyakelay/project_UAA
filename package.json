@@ -1,0 +1,30 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "A centralized AI-powered platform that helps international students discover suitable universities, understand admission requirements, and prepare application materials.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "pdf:docs": "node scripts/generate-pdfs.js",
+    "pdf:mockup": "bash scripts/generate-mockup-pdf.sh",
+    "pdf:all": "npm run pdf:docs && npm run pdf:mockup",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lidiyakelay/project_UAA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lidiyakelay/project_UAA/issues"
+  },
+  "homepage": "https://github.com/lidiyakelay/project_UAA#readme",
+  "dependencies": {
+    "marked": "^18.0.5",
+    "md-to-pdf": "^5.2.5"
+  }
+}

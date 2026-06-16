@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UAA MVP UI Screens — Print Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 15mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: #0f172a; background: white; }
+
+    .cover {
+      page-break-after: always;
+      height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cover .logo {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, #2563EB, #7C3AED);
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: white; font-weight: 700;
+      margin-bottom: 32px;
+    }
+    .cover h1 { font-size: 28px; margin-bottom: 12px; }
+    .cover p { color: #64748B; font-size: 14px; max-width: 400px; line-height: 1.6; }
+    .cover .meta { margin-top: 48px; font-size: 12px; color: #94A3B8; }
+
+    .screen-page {
+      page-break-after: always;
+      padding: 8px 0;
+    }
+    .screen-page:last-child { page-break-after: auto; }
+
+    .screen-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #2563EB;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .screen-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .screen-desc {
+      font-size: 12px;
+      color: #64748B;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .phone {
+      width: 280px;
+      margin: 0 auto;
+      border: 3px solid #1e293b;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .phone-bar {
+      background: #f8fafc;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .phone-body {
+      background: #f8fafc;
+      min-height: 420px;
+      padding: 16px;
+      font-size: 11px;
+    }
+
+    .btn { background: #2563EB; color: white; border: none; padding: 12px; border-radius: 8px; width: 100%; font-weight: 600; font-size: 12px; margin-top: 12px; }
+    .card { background: white; border-radius: 10px; padding: 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 700; }
+    .badge-safe { background: #D1FAE5; color: #059669; }
+    .badge-target { background: #FEF3C7; color: #D97706; }
+    .badge-ambitious { background: #FEE2E2; color: #DC2626; }
+    .muted { color: #64748B; font-size: 10px; }
+    .hero { background: linear-gradient(135deg, #2563EB, #3B82F6); color: white; padding: 16px; margin: -16px -16px 12px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+    .tab { flex: 1; text-align: center; padding: 6px; border-radius: 6px; font-size: 10px; font-weight: 500; }
+    .tab-safe { background: #D1FAE5; color: #059669; }
+    .tab-target { background: #f1f5f9; color: #64748B; }
+    .tab-amb { background: #f1f5f9; color: #64748B; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+    .stat { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px; text-align: center; }
+    .stat .v { font-weight: 700; font-size: 13px; }
+    .stat .l { font-size: 8px; color: #64748B; }
+    .check { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+    .cb { width: 16px; height: 16px; border: 2px solid #e2e8f0; border-radius: 4px; flex-shrink: 0; }
+    .cb.done { background: #10B981; border-color: #10B981; color: white; text-align: center; font-size: 10px; line-height: 12px; }
+    .notes { margin-top: 16px; padding: 12px; background: #f8fafc; border-radius: 8px; font-size: 10px; color: #475569; line-height: 1.5; }
+    .notes strong { color: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <div class="cover">
+    <div class="logo">U</div>
+    <h1>UAA MVP UI Screens</h1>
+    <p>AI University Application Assistant — Mobile UI mockup for the minimum viable product. US Master's in Computer Science focus.</p>
+    <p class="meta">Document UAA-UX-001 · Version 1.0 · June 2026</p>
+  </div>
+
+  <!-- Screen 1 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 1 of 7</div>
+    <div class="screen-title">Welcome / Landing</div>
+    <div class="screen-desc">First impression. Communicates value proposition and drives sign-up. Mobile-first with clear primary CTA.</div>
+    <div class="phone">
+      <div class="phone-bar">UAA</div>
+      <div class="phone-body" style="text-align:center;padding-top:40px">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,#2563EB,#7C3AED);border-radius:14px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;font-weight:700">U</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px;line-height:1.3">Find your perfect university match</div>
+        <div class="muted" style="margin-bottom:24px">AI-powered guidance for international students</div>
+        <div style="display:flex;justify-content:center;gap:16px;margin-bottom:24px">
+          <div><div style="font-size:20px">🎯</div><div class="muted">Match</div></div>
+          <div><div style="font-size:20px">📋</div><div class="muted">Reqs</div></div>
+          <div><div style="font-size:20px">✍️</div><div class="muted">SOP</div></div>
+        </div>
+        <button class="btn">Get Started — It's Free</button>
+        <div class="muted" style="margin-top:12px">Already have an account? Log In</div>
+      </div>
+    </div>
+    <div class="notes"><strong>Key elements:</strong> Hero headline, 3 feature icons, primary CTA (Get Started), secondary login link.</div>
+  </div>
+
+  <!-- Screen 2 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 2 of 7</div>
+    <div class="screen-title">Profile Setup</div>
+    <div class="screen-desc">3-step stepper collecting GPA, country, degree type, and budget. Sliders for intuitive input on mobile.</div>
+    <div class="phone">
+      <div class="phone-bar">Build Your Profile · Step 1/3</div>
+      <div class="phone-body">
+        <div style="font-weight:600;margin-bottom:12px">What's your GPA?</div>
+        <div style="text-align:center;font-size:28px;font-weight:700;color:#2563EB;margin:8px 0">3.4</div>
+        <div style="height:4px;background:#e2e8f0;border-radius:2px;margin-bottom:16px"><div style="width:85%;height:100%;background:#2563EB;border-radius:2px"></div></div>
+        <div style="font-weight:600;margin-bottom:6px">Home country</div>
+        <div class="card muted">Nigeria ▼</div>
+        <div style="font-weight:600;margin:12px 0 6px">Degree type</div>
+        <div style="display:flex;gap:6px">
+          <div class="card" style="flex:1;text-align:center;padding:8px">BSc</div>
+          <div class="card" style="flex:1;text-align:center;padding:8px;background:#2563EB;color:white">MSc</div>
+          <div class="card" style="flex:1;text-align:center;padding:8px">PhD</div>
+        </div>
+        <div style="font-weight:600;margin:12px 0 6px">Annual budget</div>
+        <div style="text-align:center;font-size:20px;font-weight:700;color:#2563EB">$30,000</div>
+        <button class="btn">Get My Matches</button>
+      </div>
+    </div>
+    <div class="notes"><strong>Inputs:</strong> GPA slider (0.0–4.0), country dropdown, degree segmented control, budget slider ($10k–$60k).</div>
+  </div>
+
+  <!-- Screen 3 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 3 of 7</div>
+    <div class="screen-title">Match Results</div>
+    <div class="screen-desc">Categorized results in Safe / Target / Ambitious tabs. Each card shows key stats and a one-line match explanation.</div>
+    <div class="phone">
+      <div class="phone-bar">Your Matches</div>
+      <div class="phone-body">
+        <div class="muted" style="margin-bottom:10px">CS · MSc · GPA 3.4 · $30k</div>
+        <div class="tabs">
+          <div class="tab tab-safe">Safe (4)</div>
+          <div class="tab tab-target">Target (3)</div>
+          <div class="tab tab-amb">Ambitious (5)</div>
+        </div>
+        <div class="card">
+          <span class="badge badge-safe">SAFE</span>
+          <div style="font-weight:600;margin-top:4px">Arizona State University</div>
+          <div class="muted">MSc Computer Science</div>
+          <div class="muted" style="margin-top:6px">💰 $28,000 · 📊 GPA 3.0 · 🌐 6.5</div>
+          <div style="background:#F0FDF4;color:#059669;padding:6px;border-radius:4px;margin-top:6px;font-size:9px">GPA exceeds minimum. Budget fits.</div>
+        </div>
+        <div class="card">
+          <span class="badge badge-safe">SAFE</span>
+          <div style="font-weight:600;margin-top:4px">University of Utah</div>
+          <div class="muted">MSc Computer Science</div>
+          <div class="muted" style="margin-top:6px">💰 $26,500 · 📊 GPA 3.0 · 🌐 6.5</div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><strong>Tiers:</strong> <span class="badge badge-safe">Safe</span> green, <span class="badge badge-target">Target</span> amber, <span class="badge badge-ambitious">Ambitious</span> red. Tap card → Program Detail.</div>
+  </div>
+
+  <!-- Screen 4 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 4 of 7</div>
+    <div class="screen-title">Program Detail</div>
+    <div class="screen-desc">Full admission requirements, document list, deadline countdown, and action buttons (Save, SOP, Apply).</div>
+    <div class="phone">
+      <div class="phone-body" style="padding:0">
+        <div class="hero">
+          <div style="font-weight:700;font-size:14px">Arizona State University</div>
+          <div style="opacity:0.9;font-size:11px">MSc Computer Science</div>
+          <div style="opacity:0.75;font-size:10px">Tempe, United States</div>
+        </div>
+        <div style="background:#FEF3C7;color:#92400E;padding:8px 16px;font-size:10px">⏰ Deadline: Dec 15, 2026 (182 days)</div>
+        <div style="padding:12px">
+          <div class="stat-grid">
+            <div class="stat"><div class="v">$28k</div><div class="l">Tuition/yr</div></div>
+            <div class="stat"><div class="v">3.0</div><div class="l">Min GPA</div></div>
+            <div class="stat"><div class="v">6.5</div><div class="l">IELTS</div></div>
+            <div class="stat"><div class="v">#117</div><div class="l">Ranking</div></div>
+          </div>
+          <div style="font-weight:600;font-size:11px;margin-bottom:6px">Documents</div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px">
+            <span style="background:#EFF6FF;color:#2563EB;padding:3px 8px;border-radius:10px;font-size:9px">SOP</span>
+            <span style="background:#EFF6FF;color:#2563EB;padding:3px 8px;border-radius:10px;font-size:9px">CV</span>
+            <span style="background:#EFF6FF;color:#2563EB;padding:3px 8px;border-radius:10px;font-size:9px">Transcript</span>
+            <span style="background:#EFF6FF;color:#2563EB;padding:3px 8px;border-radius:10px;font-size:9px">LOR ×2</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:12px">
+            <button style="flex:1;padding:8px;border:1px solid #e2e8f0;border-radius:6px;background:white;font-size:10px">Save</button>
+            <button style="flex:1;padding:8px;border:none;border-radius:6px;background:#7C3AED;color:white;font-size:10px">SOP</button>
+            <button style="flex:1;padding:8px;border:none;border-radius:6px;background:#2563EB;color:white;font-size:10px">Apply →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><strong>Trust signal:</strong> "Verified from official website · June 2026" shown at bottom of full screen.</div>
+  </div>
+
+  <!-- Screen 5 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 5 of 7</div>
+    <div class="screen-title">SOP Generator</div>
+    <div class="screen-desc">AI-assisted Statement of Purpose. User provides background and goals; system generates an editable 500–800 word draft.</div>
+    <div class="phone">
+      <div class="phone-bar">SOP Generator</div>
+      <div class="phone-body">
+        <div style="background:#F5F3FF;color:#7C3AED;padding:8px;border-radius:6px;font-size:10px;margin-bottom:12px">✨ MSc CS at Arizona State University</div>
+        <div style="font-weight:600;font-size:10px;margin-bottom:4px">Academic background</div>
+        <div class="card muted" style="min-height:40px">BSc CS from University of Lagos, 3.4 GPA...</div>
+        <div style="font-weight:600;font-size:10px;margin:8px 0 4px">Career goals</div>
+        <div class="card muted" style="min-height:32px">Distributed systems and ML infrastructure...</div>
+        <button class="btn">Generate SOP</button>
+        <div class="card" style="margin-top:12px;font-size:9px;line-height:1.5;max-height:100px;overflow:hidden">
+          <strong>Your Draft</strong> (642 words)<br><br>
+          Growing up in Lagos, I witnessed firsthand how technology can transform access to financial services...
+        </div>
+        <div class="muted" style="text-align:center;margin-top:8px;font-size:8px">AI-generated draft. Review before submitting.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 6 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 6 of 7</div>
+    <div class="screen-title">Application Checklist</div>
+    <div class="screen-desc">Per-program document tracker with completion percentage and deadline countdown.</div>
+    <div class="phone">
+      <div class="phone-bar">Application Checklist</div>
+      <div class="phone-body">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:conic-gradient(#2563EB 40%,#e2e8f0 0);display:flex;align-items:center;justify-content:center">
+            <div style="width:36px;height:36px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">40%</div>
+          </div>
+          <div>
+            <div style="font-weight:600">Arizona State University</div>
+            <div class="muted">MSc Computer Science</div>
+          </div>
+        </div>
+        <div class="check"><div class="cb done">✓</div><div style="flex:1">Statement of Purpose</div><div class="muted">Done</div></div>
+        <div class="check"><div class="cb" style="background:#FEF3C7;border-color:#D97706">…</div><div style="flex:1">CV / Resume</div><div class="muted">In Progress</div></div>
+        <div class="check"><div class="cb"></div><div style="flex:1">Official Transcript</div><div class="muted">Not Started</div></div>
+        <div class="check"><div class="cb"></div><div style="flex:1">IELTS Score Report</div><div class="muted">Not Started</div></div>
+        <div class="check"><div class="cb"></div><div style="flex:1">Recommendation Letter 1</div><div class="muted">Not Started</div></div>
+        <div class="check"><div class="cb"></div><div style="flex:1">Recommendation Letter 2</div><div class="muted">Not Started</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 7 -->
+  <div class="screen-page">
+    <div class="screen-label">Screen 7 of 7</div>
+    <div class="screen-title">Dashboard (Home)</div>
+    <div class="screen-desc">Returning user hub with profile summary, saved programs, and quick actions.</div>
+    <div class="phone">
+      <div class="phone-bar">Home</div>
+      <div class="phone-body">
+        <div style="font-size:16px;font-weight:700;margin-bottom:16px">Hi, Amara 👋</div>
+        <div class="card">
+          <div class="muted" style="font-weight:600;text-transform:uppercase;font-size:9px;margin-bottom:6px">Your Profile</div>
+          GPA 3.4 · Nigeria · MSc CS · $30k/yr
+        </div>
+        <div class="card">
+          <div class="muted" style="font-weight:600;text-transform:uppercase;font-size:9px;margin-bottom:6px">Saved Programs</div>
+          <div style="display:flex;gap:8px">
+            <div style="min-width:80px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:8px;font-size:10px"><strong>ASU</strong><br><span class="muted">40% done</span></div>
+            <div style="min-width:80px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:8px;font-size:10px"><strong>Utah</strong><br><span class="muted">10% done</span></div>
+          </div>
+        </div>
+        <button class="btn">View All Matches</button>
+      </div>
+    </div>
+    <div class="notes"><strong>Navigation:</strong> Bottom tab bar — Home · Matches · Saved · Profile. Consistent across all main screens.</div>
+  </div>
+
+</body>
+</html>
