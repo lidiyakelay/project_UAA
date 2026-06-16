@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UAA — AI University Application Assistant (MVP Mockup)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --secondary: #7C3AED;
+      --safe: #059669;
+      --target: #D97706;
+      --ambitious: #DC2626;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --success: #10B981;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1e293b;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .prototype-header {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .prototype-header h1 {
+      color: #f1f5f9;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .prototype-header p { font-size: 0.875rem; line-height: 1.5; }
+
+    .screen-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+      max-width: 800px;
+    }
+
+    .screen-nav button {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .screen-nav button:hover { background: #475569; }
+    .screen-nav button.active { background: var(--primary); color: white; }
+
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      max-height: 90vh;
+      background: var(--bg);
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg), 0 0 0 12px #0f172a, 0 0 0 14px #334155;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      height: 44px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .screen-content {
+      flex: 1;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+    }
+
+    .screen-content.active { display: flex; }
+
+    .bottom-nav {
+      display: flex;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 0 20px;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav button {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 8px;
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+    }
+
+    .bottom-nav button .icon { font-size: 1.25rem; }
+    .bottom-nav button.active { color: var(--primary); }
+
+    /* Welcome */
+    .welcome-screen {
+      padding: 32px 24px;
+      text-align: center;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 20px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      color: white;
+      font-weight: 700;
+    }
+
+    .welcome-screen h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .welcome-screen .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .feature .ficon {
+      width: 48px;
+      height: 48px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.875rem;
+      cursor: pointer;
+      margin-top: 16px;
+      font-family: inherit;
+    }
+
+    /* Profile */
+    .profile-screen { padding: 16px 24px 24px; }
+
+    .screen-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .screen-header h2 { font-size: 1.125rem; font-weight: 600; }
+
+    .step-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+
+    .form-group { margin-bottom: 24px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: inherit;
+      background: var(--surface);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .gpa-display {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 16px 0;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      padding: 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .segment-control {
+      display: flex;
+      gap: 8px;
+    }
+
+    .segment-control button {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .segment-control button.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Matches */
+    .matches-screen { padding: 16px 20px; }
+
+    .profile-chip {
+      display: inline-flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      background: none;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-muted);
+    }
+
+    .tabs button.active-safe { background: #D1FAE5; color: var(--safe); }
+    .tabs button.active-target { background: #FEF3C7; color: var(--target); }
+    .tabs button.active-ambitious { background: #FEE2E2; color: var(--ambitious); }
+
+    .uni-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .uni-card:hover { transform: translateY(-1px); }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .tier-safe { background: #D1FAE5; color: var(--safe); }
+    .tier-target { background: #FEF3C7; color: var(--target); }
+    .tier-ambitious { background: #FEE2E2; color: var(--ambitious); }
+
+    .uni-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+    .uni-card .program { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 12px; }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .explanation {
+      font-size: 0.75rem;
+      color: var(--safe);
+      background: #F0FDF4;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+
+    /* Program Detail */
+    .detail-screen { padding-bottom: 100px; }
+
+    .detail-hero {
+      background: linear-gradient(135deg, var(--primary), #3B82F6);
+      color: white;
+      padding: 16px 20px 24px;
+    }
+
+    .detail-hero h2 { font-size: 1.375rem; font-weight: 700; margin-bottom: 4px; }
+    .detail-hero .program { opacity: 0.9; font-size: 0.9375rem; margin-bottom: 4px; }
+    .detail-hero .location { opacity: 0.75; font-size: 0.8125rem; }
+
+    .deadline-banner {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 12px 20px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-body { padding: 20px; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box .value { font-size: 1.125rem; font-weight: 700; }
+    .stat-box .label { font-size: 0.6875rem; color: var(--text-muted); margin-top: 2px; }
+
+    .section-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .req-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .req-list li {
+      padding: 8px 0;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .req-list li::before { content: "•"; color: var(--primary); font-weight: bold; }
+
+    .doc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .doc-chip {
+      background: #EFF6FF;
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .verified {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .action-bar {
+      position: absolute;
+      bottom: 68px;
+      left: 0;
+      right: 0;
+      padding: 12px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-bar button {
+      flex: 1;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border) !important;
+      color: var(--text);
+    }
+
+    .btn-sop {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-apply {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* SOP */
+    .sop-screen { padding: 16px 20px 24px; }
+
+    .context-banner {
+      background: #F5F3FF;
+      color: var(--secondary);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      margin-bottom: 16px;
+    }
+
+    .sop-output {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .word-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: right;
+      margin-bottom: 12px;
+    }
+
+    .disclaimer {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+
+    /* Checklist */
+    .checklist-screen { padding: 16px 20px; }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .progress-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) 40%, var(--border) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-ring span {
+      width: 44px;
+      height: 44px;
+      background: var(--surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.875rem;
+    }
+
+    .checkbox.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .checkbox.in-progress {
+      background: #FEF3C7;
+      border-color: var(--target);
+    }
+
+    .checklist-item .label { flex: 1; font-size: 0.9375rem; }
+    .checklist-item .status {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    /* Dashboard */
+    .dashboard-screen { padding: 16px 20px; }
+
+    .greeting {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .dash-card h3 {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .profile-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .profile-summary .stats { font-size: 0.875rem; line-height: 1.6; }
+    .profile-summary a { color: var(--primary); font-size: 0.8125rem; text-decoration: none; }
+
+    .saved-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .saved-mini {
+      min-width: 160px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      flex-shrink: 0;
+    }
+
+    .saved-mini h4 { font-size: 0.8125rem; font-weight: 600; margin-bottom: 4px; }
+    .saved-mini p { font-size: 0.6875rem; color: var(--text-muted); }
+
+    .tip-card {
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: none;
+    }
+
+    .tip-card p { font-size: 0.875rem; line-height: 1.5; }
+
+    @media (max-width: 420px) {
+      body { padding: 12px 8px; }
+      .phone-frame {
+        border-radius: 24px;
+        box-shadow: var(--shadow-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="prototype-header">
+    <h1>UAA — MVP UI Mockup</h1>
+    <p>Interactive prototype for the AI University Application Assistant. Click screen tabs below or use in-app navigation.</p>
+  </div>
+
+  <nav class="screen-nav" id="screenNav">
+    <button class="active" data-screen="welcome">Welcome</button>
+    <button data-screen="profile">Profile Setup</button>
+    <button data-screen="matches">Matches</button>
+    <button data-screen="detail">Program Detail</button>
+    <button data-screen="sop">SOP Generator</button>
+    <button data-screen="checklist">Checklist</button>
+    <button data-screen="dashboard">Dashboard</button>
+  </nav>
+
+  <div class="phone-frame">
+    <div class="status-bar">UAA</div>
+
+    <!-- Welcome -->
+    <div class="screen-content welcome-screen active" id="screen-welcome">
+      <div>
+        <div class="logo">U</div>
+        <h2>Find your perfect university match</h2>
+        <p class="subtitle">AI-powered guidance for international students applying to US Master's programs in Computer Science</p>
+        <div class="features">
+          <div class="feature">
+            <div class="ficon">🎯</div>
+            Match
+          </div>
+          <div class="feature">
+            <div class="ficon">📋</div>
+            Requirements
+          </div>
+          <div class="feature">
+            <div class="ficon">✍️</div>
+            SOP
+          </div>
+        </div>
+      </div>
+      <div>
+        <button class="btn-primary" onclick="showScreen('profile')">Get Started — It's Free</button>
+        <button class="btn-secondary">Already have an account? Log In</button>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="screen-content profile-screen" id="screen-profile">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('welcome')">←</button>
+        <h2>Build Your Profile</h2>
+      </div>
+      <div class="step-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+
+      <div class="form-group">
+        <label>What's your GPA?</label>
+        <div class="gpa-display" id="gpaDisplay">3.4</div>
+        <input type="range" id="gpaSlider" min="0" max="40" value="34" oninput="updateGpa(this.value)">
+        <div class="range-labels"><span>0.0</span><span>4.0</span></div>
+      </div>
+
+      <div class="form-group">
+        <label>Home country</label>
+        <select>
+          <option>Nigeria</option>
+          <option>India</option>
+          <option>Pakistan</option>
+          <option>Bangladesh</option>
+          <option>Kenya</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Degree type</label>
+        <div class="segment-control">
+          <button>BSc</button>
+          <button class="active">MSc</button>
+          <button>PhD</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Annual tuition budget</label>
+        <p class="hint">How much can you spend per year on tuition?</p>
+        <div class="gpa-display" style="font-size:1.5rem" id="budgetDisplay">$30,000</div>
+        <input type="range" id="budgetSlider" min="10" max="60" value="30" oninput="updateBudget(this.value)">
+        <div class="range-labels"><span>$10k</span><span>$60k</span></div>
+      </div>
+
+      <button class="btn-primary" onclick="showScreen('matches')" style="margin-top:8px">Get My Matches</button>
+    </div>
+
+    <!-- Matches -->
+    <div class="screen-content matches-screen" id="screen-matches">
+      <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">Your Matches</h2>
+      <div class="profile-chip">CS · MSc · GPA 3.4 · $30k budget</div>
+
+      <div class="tabs">
+        <button class="active-safe" onclick="setTab(this)">Safe (4)</button>
+        <button onclick="setTab(this)">Target (3)</button>
+        <button onclick="setTab(this)">Ambitious (5)</button>
+      </div>
+
+      <div class="uni-card" onclick="showScreen('detail')">
+        <span class="tier-badge tier-safe">SAFE</span>
+        <h3>Arizona State University</h3>
+        <p class="program">MSc Computer Science</p>
+        <div class="stats-row">
+          <span>💰 $28,000/yr</span>
+          <span>📊 GPA 3.0</span>
+          <span>🌐 IELTS 6.5</span>
+        </div>
+        <div class="explanation">Your GPA (3.4) exceeds minimum. Budget covers tuition.</div>
+      </div>
+
+      <div class="uni-card" onclick="showScreen('detail')">
+        <span class="tier-badge tier-safe">SAFE</span>
+        <h3>University of Utah</h3>
+        <p class="program">MSc Computer Science</p>
+        <div class="stats-row">
+          <span>💰 $26,500/yr</span>
+          <span>📊 GPA 3.0</span>
+          <span>🌐 IELTS 6.5</span>
+        </div>
+        <div class="explanation">Strong fit — GPA and budget both align well.</div>
+      </div>
+
+      <div class="uni-card" onclick="showScreen('detail')">
+        <span class="tier-badge tier-safe">SAFE</span>
+        <h3>University of Colorado Boulder</h3>
+        <p class="program">MSc Computer Science</p>
+        <div class="stats-row">
+          <span>💰 $29,000/yr</span>
+          <span>📊 GPA 3.0</span>
+          <span>🌐 IELTS 6.5</span>
+        </div>
+        <div class="explanation">Your profile meets all listed requirements.</div>
+      </div>
+    </div>
+
+    <!-- Program Detail -->
+    <div class="screen-content detail-screen" id="screen-detail">
+      <div class="detail-hero">
+        <button class="back-btn" style="color:white;margin-bottom:12px" onclick="showScreen('matches')">←</button>
+        <h2>Arizona State University</h2>
+        <p class="program">MSc Computer Science</p>
+        <p class="location">Tempe, Arizona · United States</p>
+      </div>
+      <div class="deadline-banner">⏰ Application Deadline: December 15, 2026 (182 days left)</div>
+      <div class="detail-body">
+        <div class="stat-grid">
+          <div class="stat-box"><div class="value">$28,000</div><div class="label">Tuition / year</div></div>
+          <div class="stat-box"><div class="value">3.0</div><div class="label">Min GPA</div></div>
+          <div class="stat-box"><div class="value">6.5</div><div class="label">Min IELTS</div></div>
+          <div class="stat-box"><div class="value">#117</div><div class="label">US Ranking</div></div>
+        </div>
+
+        <p class="section-title">Requirements</p>
+        <ul class="req-list">
+          <li>Bachelor's degree in CS or related field</li>
+          <li>Minimum GPA 3.0 on 4.0 scale</li>
+          <li>IELTS 6.5 or TOEFL 80</li>
+          <li>GRE optional (not required for 2026)</li>
+        </ul>
+
+        <p class="section-title">Documents Needed</p>
+        <div class="doc-chips">
+          <span class="doc-chip">SOP</span>
+          <span class="doc-chip">CV / Resume</span>
+          <span class="doc-chip">Transcript</span>
+          <span class="doc-chip">IELTS Score</span>
+          <span class="doc-chip">LOR × 2</span>
+        </div>
+
+        <p class="verified">✓ Verified from official website · June 2026</p>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-outline" onclick="showScreen('checklist')">Save</button>
+        <button class="btn-sop" onclick="showScreen('sop')">SOP</button>
+        <button class="btn-apply">Apply →</button>
+      </div>
+    </div>
+
+    <!-- SOP Generator -->
+    <div class="screen-content sop-screen" id="screen-sop">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('detail')">←</button>
+        <h2>SOP Generator</h2>
+      </div>
+
+      <div class="context-banner">✨ Generating for: MSc CS at Arizona State University</div>
+
+      <div class="form-group">
+        <label>Academic background</label>
+        <textarea rows="3">BSc Computer Science from University of Lagos, graduated with 3.4 GPA. Coursework in algorithms, databases, and software engineering.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Work / research experience</label>
+        <textarea rows="2">2 years as backend developer at a fintech startup, building payment APIs.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Career goals</label>
+        <textarea rows="2">Pursue research in distributed systems and ML infrastructure for scalable fintech platforms.</textarea>
+      </div>
+
+      <button class="btn-primary" onclick="generateSop()">Generate SOP</button>
+
+      <div id="sopResult" style="display:none;margin-top:20px">
+        <p class="section-title">Your Draft</p>
+        <div class="sop-output" id="sopText"></div>
+        <p class="word-count" id="wordCount"></p>
+        <button class="btn-primary" style="background:var(--surface);color:var(--primary);border:1px solid var(--border)">Copy to Clipboard</button>
+        <p class="disclaimer">AI-generated draft. Review and personalize before submitting.</p>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="screen-content checklist-screen" id="screen-checklist">
+      <div class="screen-header">
+        <button class="back-btn" onclick="showScreen('detail')">←</button>
+        <h2>Application Checklist</h2>
+      </div>
+
+      <div class="progress-header">
+        <div class="progress-ring"><span>40%</span></div>
+        <div>
+          <h3 style="font-size:1rem;font-weight:600">Arizona State University</h3>
+          <p style="font-size:0.8125rem;color:var(--text-muted)">MSc Computer Science</p>
+        </div>
+      </div>
+
+      <div class="deadline-banner" style="border-radius:8px;margin-bottom:16px">⏰ 182 days until deadline</div>
+
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox done">✓</div>
+        <span class="label">Statement of Purpose</span>
+        <span class="status">Completed</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox in-progress">…</div>
+        <span class="label">CV / Resume</span>
+        <span class="status">In Progress</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <span class="label">Official Transcript</span>
+        <span class="status">Not Started</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <span class="label">IELTS Score Report</span>
+        <span class="status">Not Started</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <span class="label">Recommendation Letter 1</span>
+        <span class="status">Not Started</span>
+      </div>
+      <div class="checklist-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <span class="label">Recommendation Letter 2</span>
+        <span class="status">Not Started</span>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="screen-content dashboard-screen" id="screen-dashboard">
+      <p class="greeting">Hi, Amara 👋</p>
+
+      <div class="dash-card">
+        <h3>Your Profile</h3>
+        <div class="profile-summary">
+          <div class="stats">
+            GPA 3.4 · Nigeria<br>
+            MSc Computer Science<br>
+            Budget: $30,000/yr
+          </div>
+          <a href="#" onclick="showScreen('profile');return false">Edit</a>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <h3>Saved Programs</h3>
+        <div class="saved-scroll">
+          <div class="saved-mini" onclick="showScreen('detail')">
+            <h4>ASU</h4>
+            <p>MSc CS · 40% done</p>
+          </div>
+          <div class="saved-mini">
+            <h4>U of Utah</h4>
+            <p>MSc CS · 10% done</p>
+          </div>
+          <div class="saved-mini">
+            <h4>CU Boulder</h4>
+            <p>MSc CS · Not started</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card tip-card">
+        <h3>Tip</h3>
+        <p>Complete your IELTS prep early — most programs require scores before the deadline.</p>
+      </div>
+
+      <button class="btn-primary" onclick="showScreen('matches')" style="margin-top:8px">View All Matches</button>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button onclick="showScreen('dashboard')" data-nav="dashboard">
+        <span class="icon">🏠</span> Home
+      </button>
+      <button onclick="showScreen('matches')" data-nav="matches">
+        <span class="icon">🎯</span> Matches
+      </button>
+      <button onclick="showScreen('checklist')" data-nav="checklist">
+        <span class="icon">📋</span> Saved
+      </button>
+      <button onclick="showScreen('profile')" data-nav="profile">
+        <span class="icon">👤</span> Profile
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    function showScreen(name) {
+      document.querySelectorAll('.screen-content').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+
+      document.querySelectorAll('#screenNav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === name);
+      });
+
+      document.querySelectorAll('.bottom-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.nav === name);
+      });
+    }
+
+    function updateGpa(val) {
+      document.getElementById('gpaDisplay').textContent = (val / 10).toFixed(1);
+    }
+
+    function updateBudget(val) {
+      document.getElementById('budgetDisplay').textContent = '$' + (val * 1000).toLocaleString();
+    }
+
+    function setTab(btn) {
+      document.querySelectorAll('.tabs button').forEach(b => {
+        b.className = '';
+      });
+      const classes = ['active-safe', 'active-target', 'active-ambitious'];
+      const idx = Array.from(btn.parentNode.children).indexOf(btn);
+      btn.classList.add(classes[idx] || 'active-safe');
+    }
+
+    function toggleCheck(item) {
+      const cb = item.querySelector('.checkbox');
+      const status = item.querySelector('.status');
+      if (cb.classList.contains('done')) {
+        cb.className = 'checkbox';
+        cb.textContent = '';
+        status.textContent = 'Not Started';
+      } else if (cb.classList.contains('in-progress')) {
+        cb.className = 'checkbox done';
+        cb.textContent = '✓';
+        status.textContent = 'Completed';
+      } else {
+        cb.className = 'checkbox in-progress';
+        cb.textContent = '…';
+        status.textContent = 'In Progress';
+      }
+    }
+
+    function generateSop() {
+      const text = `Statement of Purpose
+
+Growing up in Lagos, I witnessed firsthand how technology can transform access to financial services. This experience shaped my decision to pursue Computer Science at the University of Lagos, where I graduated with a 3.4 GPA and developed a strong foundation in algorithms, databases, and software engineering.
+
+For the past two years, I have worked as a backend developer at a fintech startup, where I built payment APIs serving thousands of daily transactions. This role taught me the importance of scalable, reliable systems — and sparked my interest in distributed systems and ML infrastructure.
+
+I am applying to the MSc Computer Science program at Arizona State University because of its renowned faculty in systems research and strong industry partnerships. My goal is to deepen my expertise in distributed computing and apply it to building resilient financial infrastructure that serves underserved markets.
+
+I am confident that ASU's program will provide the rigorous training and research opportunities I need to achieve these goals and contribute meaningfully to the field.`;
+
+      document.getElementById('sopText').textContent = text;
+      document.getElementById('wordCount').textContent = text.split(/\s+/).length + ' words';
+      document.getElementById('sopResult').style.display = 'block';
+    }
+
+    document.querySelectorAll('#screenNav button').forEach(btn => {
+      btn.addEventListener('click', () => showScreen(btn.dataset.screen));
+    });
+  </script>
+</body>
+</html>
